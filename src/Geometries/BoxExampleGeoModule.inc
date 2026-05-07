@@ -13,8 +13,6 @@ void CLASSNAME::RegisterRecipes(GeoModulesParserPtr parser) {
     parser->AddRecipe("BoxExample",
         [](GeoModulesContextPtr context) -> void {
             context->ConstructGeoModule("Materials");
-// Geometries have dependancies and call each other if needed
-//  Implicit dependancies are only set where absolutely required anyway.
             context->ConstructGeoModule("World");
             context->ConstructGeoModule("BoxExample");
     });
