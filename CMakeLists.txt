@@ -33,6 +33,7 @@ include(cmake/DSLGetRepos/DSLGetRepo.cmake)
 dsl_get_repo( DSLeonard-cmake https://github.com/DSLeonard-coding/DSLeonard-cmake master)
 set(DSL_CMAKE_PATH "${DSLeonard-cmake_SOURCE_DIR}/cmake/DSL")
 
+
 #-----------------------------------------------------------------------------#
 #Configure cmake helpers
 #-----------------------------------------------------------------------------#
@@ -48,9 +49,23 @@ include("${DSL_CMAKE_PATH}/utils/misc.cmake")
 include("${DSL_CMAKE_PATH}/utils/Setup_Paths.cmake")
 
 #-----------------------------------------------------------------------------#
+#VOLUMEBUILDERS
+#-----------------------------------------------------------------------------#
+dsl_get_repo( VolumeBuilders https://github.com/DSLeonard-coding/VolumeBuilders master)
+
+#The guard is for the real demo, to prevent recursion.  Unnecessary for demo forks.
+if(NOT TARGET VolumeBuilders)
+    set(VOLUMEBUILDERS_NO_DEMO ON CACHE BOOL "Disable demo executable build" FORCE)
+    add_subdirectory(${VolumeBuilders_SOURCE_DIR} VolumeBuilders-build)
+endif()
+
+
+
+#-----------------------------------------------------------------------------#
 #Include the GeoModules source library config
 #-----------------------------------------------------------------------------#
-include("../GeoModules/GeoModulesConfig.cmake")
+dsl_get_repo( DLG4GeoModules https://github.com/DSLeonard-coding/DLG4GeoModules master DIR "GeoModules")
+include("GeoModules/GeoModulesConfig.cmake")
 
 
 #-----------------------------------------------------------------------------#
@@ -81,14 +96,6 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(OPTIONS -DG4VIS_USE)
 
-#-----------------------------------------------------------------------------#
-#VOLUMEBUILDERS
-#-----------------------------------------------------------------------------#
-
-if(NOT TARGET VolumeBuilders)
-    set(VOLUMEBUILDERS_NO_DEMO ON CACHE BOOL "Disable demo executable build" FORCE)
-    add_subdirectory(../ VolumeBuilders-build)
-endif()
 
 
 #-----------------------------------------------------------------------------#
@@ -99,8 +106,6 @@ endif()
 file(GLOB_RECURSE SRC_FILES FOLLOW_SYMLINKS CONFIGURE_DEPENDS
         ${base_path}/src/*.cc
 )
-# Remove any files under src/linked/VolumeBuilders from SRC_FILES1
-list(FILTER SRC_FILES EXCLUDE REGEX ".*/src/linked/VolumeBuilders/.*")
 
 #Since we are the demo, especially must prevent recurssoin:
 set(VOLUMEBUILDERS_NO_DEMO ON CACHE BOOL "Disable demo build from library" FORCE)

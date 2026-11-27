@@ -8,7 +8,7 @@
 
 #ifndef DetectorConstruction_HH
 #define DetectorConstruction_HH 1
-#include "../../GeoModules/include/GeoModules/GeoModulesDetectorConstruction.hh"
+#include "../GeoModules/include/GeoModules/GeoModulesDetectorConstruction.hh"
 
 using namespace DLG4::GeoModules;
 //  Make a first pass on pluggable includes to pickup #defines
