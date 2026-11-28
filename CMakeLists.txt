@@ -33,7 +33,6 @@ include(cmake/DSLGetRepos/DSLGetRepo.cmake)
 dsl_get_repo( DSLeonard-cmake https://github.com/DSLeonard-coding/DSLeonard-cmake master)
 set(DSL_CMAKE_PATH "${DSLeonard-cmake_SOURCE_DIR}/cmake/DSL")
 
-
 #-----------------------------------------------------------------------------#
 #Configure cmake helpers
 #-----------------------------------------------------------------------------#
