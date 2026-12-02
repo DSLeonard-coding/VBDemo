@@ -27,6 +27,9 @@ void BoxExampleGeoModule::Construct(GeoModulesContextPtr context) {
     firstcall = false;
     //@formatter:on
 
+    // maybe we have some copper "foam", we can change the density of NIST copper:
+    G4Material *sample_mat = VBHelpers::CopyMaterial("G4_Cu",
+        "sample_mat", 2, VB::Density::g_per_cm3);
     DLG4::VolumeBuilders::SetGlobalDefaultUnit(VB::Length::mm); // set a global unit
     VB::BuilderViewList builder_list;
     // a small box to mark the world center
@@ -60,7 +63,7 @@ void BoxExampleGeoModule::Construct(GeoModulesContextPtr context) {
     double y = 0;
     for (auto &builder : builder_list) {
         builder->SetMother(context->GetWorldVolume())
-               ->SetMaterial("copper")
+               ->SetMaterial(sample_mat)
                ->ForceSolid(true)
                ->SetPhysOffset({0, y, 0, VB::Length::mm}) // distribute in y
                ->MakePlacement();

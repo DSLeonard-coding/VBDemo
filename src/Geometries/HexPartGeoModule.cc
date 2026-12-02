@@ -27,8 +27,8 @@ void HexPartGeoModule::Construct(GeoModulesContextPtr context) {
     firstcall = false;
 
     //make a dedicated sample_material for vertex generation:
-    // Density in materials is 1.14, but internet :) says 1.18 to 1.19 for cast acrylic.  Should weigh it really:
-    G4Material *sample_mat = VBHelpers::CopyMaterial("copper", "sample_mat");
+    G4Material *sample_mat = VBHelpers::CopyMaterial(VBHelpers::GetMaterial("G4_Cu"),
+        "sample_mat", 8.96, VB::Density::g_per_cm3);
     G4cout << "now ConstructArrayHexPart()\n" << G4endl;
 
     G4double sample_thickness_mm = 50;

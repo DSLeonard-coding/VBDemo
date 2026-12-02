@@ -1,3 +1,6 @@
+.dgr_build/
+build/
+source-overrides.cmake
 /GeoModules
 /deps/.DLG4VolumeBuilders.lock
 /deps/.VolumeBuilders.lock

@@ -44,7 +44,7 @@ void Example1GeoModule::Construct(GeoModulesContextPtr context) {
 
     auto ring_part = VB::CreatePolyhedraBuilder("ring_part", 6)
             // can set configurations in any order mostly, but can be nice to set many things up front before geometry details:
-            ->SetMaterial("copper")
+            ->SetMaterial("G4_Cu")
             ->SetColor(coppertone) // We can pre-configure the logical-volume!
             ->ForceSolid(true)
             ->AddUnion(another_builder_or_geant_solid, {0, 0, 0}) // with relative z, may not need to provide offset.
