@@ -14,7 +14,7 @@ CPMDeclarePackage(DSLeonard-cmake
 # VolumeBuilders
 CPMDeclarePackage(VolumeBuilders
   NAME VolumeBuilders
-  GIT_TAG 4e790994ebc0abfdd8ebbe79eb8ce5c350b949be # master
+  GIT_TAG 98c96ad7d0137cee0f19a90f0a80aa95a762de92 # master
   DOWNLOAD_ONLY YES
   GIT_REPOSITORY https://github.com/DSLeonard-coding/VolumeBuilders
   SOURCE_DIR ${CMAKE_SOURCE_DIR}/deps/VolumeBuilders
@@ -23,14 +23,14 @@ CPMDeclarePackage(VolumeBuilders
 # DLG4Units
 CPMDeclarePackage(DLG4Units
   NAME DLG4Units
-  GIT_TAG a70942a2242af67e0bf97ddf4607cc84038fe096 # master
+  GIT_TAG 5f7cf1319c528d611efbd8b972608927aaddb789 # master
   GIT_REPOSITORY https://github.com/DSLeonard-coding/DLG4Units
 )
 
 # DLG4GeoModules
 CPMDeclarePackage(DLG4GeoModules
   NAME DLG4GeoModules
-  GIT_TAG e2f6dd26c3af355a6663cbd0ef0e734977205bdb # master
+  GIT_TAG bbe68fdc176c5207db4c633dd98ddea07e33dbff # master
   GIT_REPOSITORY https://github.com/DSLeonard-coding/DLG4GeoModules
 )
 
