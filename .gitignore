@@ -5,3 +5,4 @@ source-overrides.cmake
 /deps/.DLG4VolumeBuilders.lock
 /deps/.VolumeBuilders.lock
 /debug/geotree.txt
+bin/
